@@ -79,6 +79,30 @@ audio{width:100%}
 .badge.show{display:block;animation:pop .6s}.badge .em{font-size:64px}
 .cf{position:fixed;width:10px;height:14px;top:-20px;z-index:50;animation:cf 2.2s ease-in forwards;pointer-events:none}
 @keyframes cf{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
+.eco{position:relative;border-radius:22px;border:2px solid var(--line);background:linear-gradient(var(--sky),var(--card));height:210px;overflow:hidden}
+.eco:not(.on)>*:not(.ecolock){visibility:hidden}.eco.on .ecolock{display:none}
+.ecolock{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);line-height:1.5;z-index:3}
+.ebin{position:absolute;bottom:8px;width:72px;transform:translateX(-50%);text-align:center;font-size:13px;font-weight:600;color:var(--ink)}
+.ebin svg{display:block;margin:0 auto 2px}.ebin.hit svg{animation:wig .45s}
+.ebin .lid{transform-box:fill-box;transform-origin:0 100%}.ebin.hit .lid{animation:lid .6s}
+@keyframes lid{25%,60%{transform:rotate(-30deg) translateY(-2px)}}
+@keyframes wig{30%{transform:rotate(-14deg) scale(1.2)}60%{transform:rotate(10deg)}}
+.ecoscore{position:absolute;top:10px;left:14px;font-weight:600;color:var(--gd);z-index:2}
+#hero2{position:absolute;bottom:28px;left:50%;width:84px;height:76px;margin-left:-42px;z-index:2;transition-property:left;transition-timing-function:linear}
+#hero2 .body.hop{animation:hop .4s}@keyframes hop{50%{transform:translateY(-28px)}}
+#hero2 .body{position:relative;width:84px;height:76px}#hero2 img{display:block;width:84px;height:76px;image-rendering:pixelated;transition:transform .2s}#hero2 .fB{position:absolute;left:0;top:0}#hero2.walk img{transform:rotate(4deg)}#hero2.walk.flip img{transform:rotate(-4deg)}
+#carry{display:none;position:absolute;top:-34px;left:50%;transform:translateX(-50%);font-size:28px}
+.fB{opacity:0}#hero2.walk .fA{animation:fa .35s steps(1) infinite}#hero2.walk .fB{animation:fb .35s steps(1) infinite}
+@keyframes fa{0%{opacity:1}50%{opacity:0}}@keyframes fb{0%{opacity:0}50%{opacity:1}}
+.litter{position:absolute;bottom:30px;font-size:32px;transform:translateX(-50%);animation:drop .5s ease-in}
+@keyframes drop{from{transform:translate(-50%,-170px)}}
+#guide{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:flex-end;gap:4px;pointer-events:none;max-width:calc(100vw - 16px)}
+#gbtn{pointer-events:auto;background:none;border:0;padding:0;cursor:pointer;flex:none;animation:gbob 2.4s ease-in-out infinite}
+#gbtn img{display:block;width:56px;height:auto;image-rendering:pixelated}
+@keyframes gbob{50%{transform:translateY(-5px)}}
+#gbub{pointer-events:auto;background:var(--phone);color:var(--ink);border:2px solid var(--g);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:14px;line-height:1.35;max-width:min(230px,calc(100vw - 90px));box-shadow:0 4px 14px rgba(0,0,0,.2);transition:opacity .3s,transform .3s;margin-bottom:16px}
+#gbub.hide{opacity:0;transform:translateY(8px);pointer-events:none}
+#gbub b{color:var(--g)}
 footer{text-align:center;padding:30px 20px 50px;color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:600px){section.pg{padding:36px 16px}#home{padding-top:20px!important}}
@@ -100,7 +124,7 @@ footer{text-align:center;padding:30px 20px 50px;color:var(--mute);font-size:14px
 <h2>What Is 3R?</h2>
 <p>Watch the video to learn how Reduce, Reuse and Recycle can make our campus greener.</p>
 <div class="media">
-<video id="vid" controls preload="metadata" src="media/3r-video.mp4" aria-label="3R explainer video"></video>
+<video id="vid" controls preload="metadata" src="media/3r-video.mp4" aria-label="Mushy explains 3R"></video>
 <div class="ph" id="vph" hidden>Video not found yet. Put your file in a <b>media</b> folder as <b>3r-video.mp4</b>, or pick it here to preview:<br><input type="file" accept="video/*" data-for="vid"></div>
 </div>
 <div class="three">
@@ -162,7 +186,7 @@ footer{text-align:center;padding:30px 20px 50px;color:var(--mute);font-size:14px
 <h2>My 3R Pledge</h2><p>Tick at least one action to earn your badge.</p>
 <div id="pl"></div>
 <button class="btn" id="pledgeBtn" disabled>Claim My Badge</button>
-<div class="badge" id="badge"><div class="em">🏅</div><h2>Green Hero!</h2><p style="margin:0">Thank you for choosing to make waste less and make Earth last.</p></div>
+<div class="badge" id="badge"><div class="em">🏅</div><h2>Green Hero!</h2><p style="margin:0">Thank you for choosing to make waste less and make Earth last. Mushy is waiting in the next section.</p></div>
 <button class="btn" data-go="4" id="toEnd" style="display:none;margin-top:12px">Finish</button>
 </section>
 
@@ -173,6 +197,19 @@ footer{text-align:center;padding:30px 20px 50px;color:var(--mute);font-size:14px
 </section>
 
 </div>
+</div>
+</section>
+
+<section class="pg" id="ecohero">
+<h2>Meet Your Eco Hero: Mushy</h2>
+<p>Earn your Green Hero badge to watch Mushy sort the campus waste into the right bins.</p>
+<div class="eco" id="eco">
+<div class="ecolock" id="ecoLock">🔒 Earn your Green Hero badge in Play and Pledge to unlock Mushy.</div>
+<div class="ecoscore">Sorted: <span id="ecoN">0</span></div>
+<div class="ebin" data-b="paper" data-c="#3b7fd0" data-i="📄" data-l="Paper" style="left:18%"></div>
+<div class="ebin" data-b="plastic" data-c="#f09a2e" data-i="🧃" data-l="Plastic" style="left:50%"></div>
+<div class="ebin" data-b="food" data-c="#3aa35c" data-i="🍂" data-l="Food" style="left:82%"></div>
+<div id="hero2" style="left:50%"><div id="carry"></div><div class="body"></div></div>
 </div>
 </section>
 
@@ -187,6 +224,7 @@ footer{text-align:center;padding:30px 20px 50px;color:var(--mute);font-size:14px
 
 <footer>GFX0039 Introduction to Multimedia Technology, Universiti Malaya, 2026/2027<br><br><b>Team Members</b><br>Akmal Ain Najwa binti Nasir (23001211)<br>Muhammad Hafiz bin Othman (23001009)<br>Raudhatul Syarafana binti Kamarul Rashdan (23000824)<br>Siti Aisyah binti Azmi (23000993)</footer>
 
+<div id="guide"><button id="gbtn" aria-label="Mushy, your guide. Tap to show or hide the tip."><img id="gimg" alt=""></button><div id="gbub" class="hide" role="status" aria-live="polite"><b>Mushy:</b> <span id="gtxt"></span></div></div>
 <script>
 (function(){
 /* media fallbacks: show a file picker if a file is missing */
@@ -226,7 +264,7 @@ function go(n,isBack){
   if(!isBack)hist.push(cur);
   cur=n;S[n].classList.add('on');S[n].scrollTop=0;
   [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===n)});
-  back.style.visibility=n===0?'hidden':'visible';
+  back.style.visibility=n===0?'hidden':'visible';say(PM[n]);
   if(n===0)resetAll();if(n===1)startGame();if(n===2)counters();
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
@@ -245,7 +283,7 @@ var AC=null;
 function snd(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();var t=AC.currentTime,seq=ok?[[660,0],[880,.12],[1175,.24]]:[[220,0],[165,.18]];seq.forEach(function(n){var o=AC.createOscillator(),g=AC.createGain();o.type=ok?'sine':'sawtooth';o.frequency.value=n[0];g.gain.setValueAtTime(.0001,t+n[1]);g.gain.exponentialRampToValueAtTime(.2,t+n[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]+(ok?.18:.3));o.connect(g);g.connect(AC.destination);o.start(t+n[1]);o.stop(t+n[1]+.35)})}catch(e){}}
 function answer(k){
   if(busy||idx>=items.length)return;busy=true;
-  var ok=items[idx][1]===k,b=bins.filter(function(x){return x.dataset.k===k})[0];snd(ok);
+  var ok=items[idx][1]===k,b=bins.filter(function(x){return x.dataset.k===k})[0];snd(ok);say(ok?'Nice sorting!':'Oops, try another bin.');
   b.classList.add(ok?'ok':'no');it.style.transform='';it.classList.remove('drag');void it.offsetWidth;it.classList.add(ok?'pop':'shake');
   if(ok){if(!miss)score++;fbk.textContent='Correct! '+items[idx][2]+' goes here.'}
   else{miss=true;fbk.textContent='Not quite. Try again!'}
@@ -273,10 +311,48 @@ var acts=['I will bring my own tumbler or container.','I will print double-sided
 acts.forEach(function(a,i){var d=document.createElement('div');d.className='chk';d.innerHTML='<input type="checkbox" id="c'+i+'"><label for="c'+i+'"><span class="box">✓</span>'+a+'</label>';pl.appendChild(d)});
 pl.addEventListener('change',function(){pb.disabled=!pl.querySelector('input:checked')});
 pb.onclick=function(){
-  document.getElementById('badge').classList.add('show');pb.style.display='none';document.getElementById('toEnd').style.display='block';
+  unlockEco();document.getElementById('badge').classList.add('show');pb.style.display='none';document.getElementById('toEnd').style.display='block';
   var c=['#2e9e5b','#ff7a4d','#4cc3e0','#f2c94c','#8fe0c0'];
   for(var i=0;i<40;i++){var s=document.createElement('i');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=c[i%5];s.style.animationDelay=Math.random()*.6+'s';document.body.appendChild(s);setTimeout(function(x){x.remove()},3200,s)}
 };
+/* eco hero */
+var eco=document.getElementById('eco'),h2=document.getElementById('hero2'),hbody=h2.querySelector('.body'),carry=document.getElementById('carry'),unlocked=false,evis=false,ecoN=0,BINX={paper:18,plastic:50,food:82};
+var MA='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAmCAYAAACyAQkgAAAD10lEQVR42t2YX0gUQRzHv3ssCUUvglfEnX9fJIk0jUKuEkt7SohA5DQpoguFXkKlB0kkifLAhwIhI5SK5ehFMCjKiqxFLDWNUHzROj3EVgghelDE6+GcdXZud25nV1/6wcHs3uzuZ36/7/xm5idhGy2QFYzz/lejiuT03fJ2wrU2t3D7doQRdwotuQUkcFMLyyjwZ9h6NrPQi1BtkxCs5AaQhsss9Jr2n5/UOB7utA0riUIOjncBAIYiS5ZwdkFFYGURLxJIEmrayLXd8NO67ggjngpWEvEibd3h75bPiMLa0azHCeSPmQ3uh1lvu5UHF9QKEgBevZhK+WJR2NbmFm4e9ohCDkWWDCEWDbNTk8wgj5YH4fOmocCfoc/s+UkNr8djAACfN832B0QHYpUFZDNIAIhpq4hpMWATjtjVK0dsh5+3EJQF0zE3LRv0yUt3HhryfM1l2yNPDGTVNiyr2Q/K76RJlJPvweB4l6lWZfbjqezR46+OdcZ6l869p2r27+ymJKatCmnWTjYYHO9CRbFxEfA4CbsZ7HYbKwFLj/76/NHyJcXnKpIASVvEu47SEz3jeZDdVWmQA0XGDfHPXD2kToEbmw+Z3q8ovgE1qkhCGjWDBIBA9hwC2UZoUeChyBJ3QhlAfd40S711VyU+uK5OJDwwkOjX03ncFnQq4KmFZSCSyKU5+R7+ysQLPwElFnzyDQDwvOdSSm+JALN9CvwZ6Ah3Gtd6NapIo+8VAMC+Yyf1+/WNQe7LiZdZC7WMYF2dQCB7DtdO/MHZYp9hsaB/VlmEaF+y2pQQzwLA7QtrBiCzyXT/zi2cvngd754+0L0cahnBysoMAECpP6w/x+rYTHq0V/sjvQlQdslSo4pEcmuBPwNlwXSsD48ZxV1aYvTq8BiqQ31JUqgO9emg7CAfftprCsvKoD/SCymQFYxXttUZOr9pf6a3307cdZT3yMDMZEFg19UJNA6sGmTGGgFNml6z2iLyGspB4OMbu5wVDDY9zsqEviZtXt7uj/RCjSpSEmie98BWu6E85bFDBNYsB/NWQloGHjWqSCTUs9oiZrVFQ+d76kvMTcuuYOXSki1YRts8WOLNpIRPvMkCz09qyD2Y7mqtpgFJO+GAEf0+0SrRJb17kll9mtmX3YsogzvQVBscOrmPmtSmZL1g1Y54ZVudJexOWKi2yRhqTvFMNlTXNmHNvHum6KbjVGVmJJs4rj1Zna3JIuAmt9KDFi09Oio70oOhz/+SZy2lF8n+0vW5XhQ4c48vuUTzN3HEtvrPCai8UxOFlgp7f1sqJW5k4Bbmv7B/cCwXk2yENTgAAAAASUVORK5CYII=',MB='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAmCAYAAACyAQkgAAAD3klEQVR42t2YX0gUQRzHv7ssCUUvglfE+ad8iST6o1HIVWJpTwURhJwVRXSR0Euo9CCJJFEKPhQIFWFULEcvQkFRVmQtYX8ujVB68er0EFshhPDh5PB6OGedmdud29nVl35wMLs3u/uZ73znN38ULGOESsMZ0f9GQle8vltbTri2llZh3c5uZLxCK34BCdzo5AwqiotcPVuyPYBIY7MUrOIHkIYr2R6wrT8xYgoU7nINq8hCDsR6AACD0WlHOLegMrCajIoEknQ1HeTabffTvu7sRiYfrCKjIh293d8dn5GFdeNZ1Qvkzx8Lwg/zavu1hxDUCRIAnj8dzftiWdi2llZhHlZlIQej00wXy3az11DsIHfVhhEMFKCiuMga2RMjJl7EkgCAYKDA9QdkG+KUBTQ7SABImikkzSSwCEfi3NmdrrtfNBHUhAsRH9MYf4rSnUpDHm0447rl2YakXMPynn2r/8kZRBs3qxiI9dh6VeM/ni/u3vvq2We8unTu3d+wfmUXJUkzJeVZN9lgINaDukp2ElC9dLsd7HIHbwFHRX9/fOf4ksrDdTmApCyjrqf0RI94EWTvkQJooR3sgvjXJqtLvQI3tWy1vV9XeQlGQlekPGoHCQChsjhCZSy0LPBgdFo4oBjQYKDA0W+9R7IfTBvDWQWeZOvd6drjCjof8OjkDBDN5tKNm1XxzCTqfgJKIvzgGwDg8Z3TedWSAebrVBQXobO7i53rjYSufH6jAwDW7d5n3T/VFBa+nKjMR6R1CGljGKGyOM7v/YtDlUFmsqB/TlmEeF9xWpQQZQHg6rF5BshuMN28dgUHTl7E64e3LJUjrUOYnf0BANBPbbOe431sZz1a1f5oXxaUn7KMhK6Q3FpRXISacCHSH76w5q6uYlX98AXHI/dzrHA8ct8C5Rt5+/1aW1jeBv3RPiih0nCmvv0EU/llxyOr/Gr4uqe8RxpmZwsCmzaG0fQkxdiMDwKaM7zGzSmUX6gFgc8srPJ2YLCoOG8T+pqURXm7P9oHI6ErOaDlgQ1L5Qu1ebcdMrB2OVg0E9I2UI2ErpCuHjenMG5OMZVvGM8QH9N8wWrVVUuwnLdFsETNnIRP1OSBJ0ZMbNpS6GuupgFJOSvAkHWfeJX4kl49abw/7eLT6inUwB9ovgUOndw/25xNadaBVQcy9e0nHGFXIiKNzWxXCw7PNOZ0bRHWTt2DOy57TlV2QbKJ57Mnp701mQT85Fa60bJHj56OHenG0Pt/RZ3PqyJZX/re18sCl6wJ5h7RzGW32E7/eQFV/YAaCV2ZmEuC//k5Al8RRWUswgza/zn+AdgnI4TdagE7AAAAAElFTkSuQmCC';
+hbody.innerHTML='<img class="fA" alt="" src="'+MA+'"><img class="fB" alt="" src="'+MB+'">';
+document.getElementById('gimg').src=MA;
+function binSVG(c,ic){return '<svg viewBox="0 0 60 72" width="58" height="70" aria-hidden="true"><path d="M9 18h42l-4 50q0 3-3 3H16q-3 0-3-3z" fill="'+c+'" stroke="#12303a" stroke-width="2.5" stroke-linejoin="round"/><path d="M21 24l1.5 40M30 24v40M39 24l-1.5 40" stroke="rgba(255,255,255,.35)" stroke-width="2.5" stroke-linecap="round"/><g class="lid"><rect x="4" y="9" width="52" height="9" rx="4" fill="'+c+'" stroke="#12303a" stroke-width="2.5"/><rect x="23" y="3" width="14" height="7" rx="3" fill="'+c+'" stroke="#12303a" stroke-width="2.5"/></g><circle cx="30" cy="46" r="13" fill="#fff" opacity=".92"/><text x="30" y="52" font-size="17" text-anchor="middle">'+ic+'</text></svg>'}
+[].forEach.call(eco.querySelectorAll('.ebin'),function(b){b.innerHTML=binSVG(b.dataset.c,b.dataset.i)+'<span>'+b.dataset.l+'</span>'});
+function unlockEco(){unlocked=true;eco.classList.add('on');say('You did it, Green Hero! Come and see me in the next section.')}
+function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function walk(pct){var cur=parseFloat(h2.style.left)||50,ms=Math.max(300,Math.abs(pct-cur)*32);h2.style.transitionDuration=ms+'ms';h2.classList.toggle('flip',pct<cur);h2.classList.add('walk');h2.style.left=pct+'%';return sleep(ms+30).then(function(){h2.classList.remove('walk')})}
+function hop(){hbody.classList.remove('hop');void hbody.offsetWidth;hbody.classList.add('hop');return sleep(430)}
+function ready(){return new Promise(function(res){(function chk(){if(unlocked&&evis)res();else setTimeout(chk,400)})()})}
+async function ecoLoop(){
+  while(true){
+    await ready();
+    var o=pool[Math.floor(Math.random()*pool.length)],x=10+Math.random()*80;
+    while(Math.abs(x-18)<9||Math.abs(x-50)<9||Math.abs(x-82)<9)x=10+Math.random()*80;
+    var l=document.createElement('span');l.className='litter';l.textContent=o[0];l.style.left=x+'%';eco.appendChild(l);
+    await sleep(600);await walk(x);await hop();
+    l.remove();carry.textContent=o[0];carry.style.display='block';
+    await walk(BINX[o[1]]);await hop();
+    carry.style.display='none';
+    var b=eco.querySelector('[data-b="'+o[1]+'"]');b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');
+    ecoN++;document.getElementById('ecoN').textContent=ecoN;
+    await sleep(500);
+  }
+}
+new IntersectionObserver(function(es){evis=es[0].isIntersecting}).observe(eco);
+ecoLoop();
+/* mushy guide */
+var G={bub:document.getElementById('gbub'),txt:document.getElementById('gtxt'),btn:document.getElementById('gbtn'),t:0,last:''};
+var MSG={home:'Hi, I’m Mushy! I’ll guide you through our 3R journey.',video:'Watch the video, where I explain what 3R means.',podcast:'Listen to our mini-interview about waste on campus.',play:'Time to play! Pick an R, sort the waste and take the pledge.',ecohero:'',poster:'Share it, post it. Let’s spread the word!'};
+var PM=['Tap a card to learn a tip.','Drag each item to the right bin. You can try again if you miss.','These numbers show why small acts add up.','Tick at least one pledge to earn your badge.','Well done! Come and see me in the next section.'];
+function say(m,keep){if(!m)return;G.last=m;G.txt.textContent=m;G.bub.classList.remove('hide');clearTimeout(G.t);if(!keep)G.t=setTimeout(function(){G.bub.classList.add('hide')},7000)}
+G.btn.onclick=function(){if(G.bub.classList.contains('hide'))say(G.last||MSG.home);else G.bub.classList.add('hide')};
+var SEC=['home','video','podcast','play','ecohero','poster'],curS='';
+function onScroll(){var y=window.scrollY+window.innerHeight*0.4,k=SEC[0];SEC.forEach(function(id){var e=document.getElementById(id);if(e&&e.offsetTop<=y)k=id});if(k!==curS){curS=k;say(k==='ecohero'?(unlocked?'Look, I’m sorting the waste for you. Thanks, hero!':'Earn your Green Hero badge to see me at work.'):MSG[k])}}
+addEventListener('scroll',onScroll,{passive:true});setTimeout(onScroll,900);
 function resetAll(){hist=[];pb.style.display='block';pb.disabled=true;document.getElementById('badge').classList.remove('show');document.getElementById('toEnd').style.display='none';[].forEach.call(pl.querySelectorAll('input'),function(i){i.checked=false});[].forEach.call(document.querySelectorAll('.rc'),function(x){x.classList.remove('open')})}
 })();
 </script>
