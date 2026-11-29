@@ -69,7 +69,7 @@ audio{width:100%}
 .bin.ok{background:var(--g);color:#fff}.bin.no{background:var(--warn);color:#fff}
 .fb{min-height:24px;text-align:center;font-weight:600;color:var(--gd);margin:12px 0}
 .stat{background:var(--card);border-radius:20px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:14px}
-.stat .n{font-size:32px;font-weight:700;color:var(--g);min-width:92px}.stat span{color:var(--mute);line-height:1.3}
+.stat .n{font-size:32px;font-weight:700;color:var(--g);min-width:110px}.stat span{color:var(--mute);line-height:1.3}
 .note{font-size:13px;color:var(--mute)}
 .chk{display:flex;align-items:center;background:var(--card);border-radius:16px;padding:12px 14px;margin-bottom:8px}
 .chk input{position:absolute;opacity:0}.chk label{display:flex;align-items:center;gap:12px;cursor:pointer;width:100%}
@@ -97,7 +97,7 @@ footer{text-align:center;padding:30px 20px 50px;color:var(--mute);font-size:14px
 </section>
 
 <section class="pg" id="video">
-<h2>What is 3R?</h2>
+<h2>What Is 3R?</h2>
 <p>Watch the video to learn how Reduce, Reuse and Recycle can make our campus greener.</p>
 <div class="media">
 <video id="vid" controls preload="metadata" src="media/3r-video.mp4" aria-label="3R explainer video"></video>
@@ -131,11 +131,11 @@ footer{text-align:center;padding:30px 20px 50px;color:var(--mute);font-size:14px
 <button class="rc"><div class="t"><span class="em">🥤</span>Reduce</div><div class="tip">Bring your own tumbler and takeaway container to the cafeteria. Say no to extra straws and plastic bags. The best waste is the waste you never make.</div></button>
 <button class="rc"><div class="t"><span class="em">📚</span>Reuse</div><div class="tip">Print on both sides, pass your old textbooks to juniors, and use a reusable bag for shopping. Give things a second life before throwing them away.</div></button>
 <button class="rc"><div class="t"><span class="em">♻️</span>Recycle</div><div class="tip">Rinse bottles and cans, flatten boxes, and drop them in the right bin. Mixed or dirty waste can spoil a whole batch of recyclables.</div></button>
-<button class="btn" data-go="1" style="margin-top:6px">Play: Sort the waste</button>
+<button class="btn" data-go="1" style="margin-top:6px">Play: Sort the Waste</button>
 </section>
 
 <section class="s" aria-label="Sort the waste game">
-<h2>Sort the waste</h2>
+<h2>Sort the Waste</h2>
 <div class="score"><span id="prog">Item 1 of 6</span><span id="sc">Score: 0</span></div>
 <p style="margin:0">Drag the item onto the correct bin, or tap a bin.</p>
 <div class="stage"><div class="item" id="item" role="img" tabindex="0"></div></div>
@@ -150,26 +150,26 @@ footer{text-align:center;padding:30px 20px 50px;color:var(--mute);font-size:14px
 </section>
 
 <section class="s" aria-label="Campus impact">
-<h2>Small acts add up</h2><p>What if 1,000 students each did one 3R habit every day for a semester?</p>
-<div class="stat"><div class="n" data-t="14000">0</div><span>disposable cups avoided (1 per student per day, 14 weeks)</span></div>
-<div class="stat"><div class="n" data-t="9800">0</div><span>sheets of paper saved by double-sided printing</span></div>
-<div class="stat"><div class="n" data-t="3500">0</div><span>kg of recyclables kept out of the landfill</span></div>
-<p class="note">Example figures for the demo. Replace them with your team's researched data and cite the source.</p>
+<h2>Small Acts Add Up</h2><p>Here is why campus waste matters, and why small 3R habits add up.</p>
+<div class="stat"><div class="n" data-t="1500" data-p="~">0</div><span>tonnes of waste generated daily by growing universities.</span></div>
+<div class="stat"><div class="n">5–10%</div><span>of all waste in Malaysia, causing adverse environmental impacts.</span></div>
+<div class="stat"><div class="n" data-t="3">0</div><span>everyday campus waste problems: plastic bottles, takeaway containers and food waste.</span></div>
+<p class="note">Figures from our campaign poster.</p>
 <button class="btn" data-go="3">Take the Pledge</button>
 </section>
 
 <section class="s" aria-label="Pledge">
-<h2>My 3R pledge</h2><p>Tick at least one action to earn your badge.</p>
+<h2>My 3R Pledge</h2><p>Tick at least one action to earn your badge.</p>
 <div id="pl"></div>
-<button class="btn" id="pledgeBtn" disabled>Claim my badge</button>
+<button class="btn" id="pledgeBtn" disabled>Claim My Badge</button>
 <div class="badge" id="badge"><div class="em">🏅</div><h2>Green Hero!</h2><p style="margin:0">Thank you for choosing to make waste less and make Earth last.</p></div>
 <button class="btn" data-go="4" id="toEnd" style="display:none;margin-top:12px">Finish</button>
 </section>
 
 <section class="s" aria-label="Finish">
-<h2>Well done!</h2><p>Now take our message with you. Share the campaign poster with friends and keep these habits going.</p>
-<a class="btn" href="#poster" style="text-align:center;text-decoration:none;margin-bottom:10px">See the poster</a>
-<button class="btn alt" data-go="0">Play again</button>
+<h2>Well Done!</h2><p>Now take our message with you. Share the campaign poster with friends and keep these habits going.</p>
+<a class="btn" href="#poster" style="text-align:center;text-decoration:none;margin-bottom:10px">See the Poster</a>
+<button class="btn alt" data-go="0">Play Again</button>
 </section>
 
 </div>
@@ -267,7 +267,7 @@ function drop(e){
 it.addEventListener('pointerup',drop);
 it.addEventListener('pointercancel',function(){dr=false;it.classList.remove('drag');it.style.transform='';bins.forEach(function(b){b.classList.remove('hot')})});
 function startGame(){for(var a=pool.slice(),i=a.length;i>1;){var j=Math.floor(Math.random()*i--),t=a[i];a[i]=a[j];a[j]=t}items=a.slice(0,6);idx=0;score=0;miss=false;fbk.textContent='';document.getElementById('sc').textContent='Score: 0';document.getElementById('gameNext').style.display='none';show()}
-function counters(){[].forEach.call(document.querySelectorAll('.n'),function(el){var t=+el.dataset.t,st=null;function f(ts){if(!st)st=ts;var p=Math.min((ts-st)/1600,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
+function counters(){[].forEach.call(document.querySelectorAll('.n[data-t]'),function(el){var t=+el.dataset.t,st=null;function f(ts){if(!st)st=ts;var p=Math.min((ts-st)/1600,1);el.textContent=(el.dataset.p||'')+Math.round(t*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
 /* pledge */
 var acts=['I will bring my own tumbler or container.','I will print double-sided and reuse paper.','I will rinse and sort my recyclables.','I will say no to single-use plastic bags.'],pl=document.getElementById('pl'),pb=document.getElementById('pledgeBtn');
 acts.forEach(function(a,i){var d=document.createElement('div');d.className='chk';d.innerHTML='<input type="checkbox" id="c'+i+'"><label for="c'+i+'"><span class="box">✓</span>'+a+'</label>';pl.appendChild(d)});
