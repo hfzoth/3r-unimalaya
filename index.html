@@ -187,14 +187,9 @@ footer{text-align:center;padding:30px 20px 50px;color:var(--mute);font-size:14px
 <div id="pl"></div>
 <button class="btn" id="pledgeBtn" disabled>Claim My Badge</button>
 <div class="badge" id="badge"><div class="em">🏅</div><h2>Green Hero!</h2><p style="margin:0">Thank you for choosing to make waste less and make Earth last. Mushy is waiting in the next section.</p></div>
-<button class="btn" data-go="4" id="toEnd" style="display:none;margin-top:12px">Finish</button>
+<button class="btn" data-go="1" id="toEnd" style="display:none;margin-top:12px">Finish</button>
 </section>
 
-<section class="s" aria-label="Finish">
-<h2>Well Done!</h2><p>Now take our message with you. Share the campaign poster with friends and keep these habits going.</p>
-<a class="btn" href="#poster" style="text-align:center;text-decoration:none;margin-bottom:10px">See the Poster</a>
-<button class="btn alt" data-go="0">Play Again</button>
-</section>
 
 </div>
 </div>
@@ -222,7 +217,7 @@ footer{text-align:center;padding:30px 20px 50px;color:var(--mute);font-size:14px
 </div>
 </section>
 
-<footer>GFX0039 Introduction to Multimedia Technology, Universiti Malaya, 2026/2027<br><br><b>Team Members</b><br>Akmal Ain Najwa binti Nasir (23001211)<br>Muhammad Hafiz bin Othman (23001009)<br>Raudhatul Syarafana binti Kamarul Rashdan (23000824)<br>Siti Aisyah binti Azmi (23000993)</footer>
+<footer>GFX0039 Introduction to Multimedia Technology, Universiti Malaya, 2026/2027<br><br><b>Team Members</b><br>Akmal Ain Najwa binti Mohd Nasir (23001211)<br>Muhammad Hafiz bin Othman (23001009)<br>Raudhatul Syarafana binti Kamarul Rashdan (23000824)<br>Siti Aisyah binti Azmi (23000993)</footer>
 
 <div id="guide"><button id="gbtn" aria-label="Mushy, your guide. Tap to show or hide the tip."><img id="gimg" alt=""></button><div id="gbub" class="hide" role="status" aria-live="polite"><b>Mushy:</b> <span id="gtxt"></span></div></div>
 <script>
@@ -347,7 +342,7 @@ ecoLoop();
 /* mushy guide */
 var G={bub:document.getElementById('gbub'),txt:document.getElementById('gtxt'),btn:document.getElementById('gbtn'),t:0,last:''};
 var MSG={home:'Hi, I’m Mushy! I’ll guide you through our 3R journey.',video:'Watch the video, where I explain what 3R means.',podcast:'Listen to our mini-interview about waste on campus.',play:'Time to play! Pick an R, sort the waste and take the pledge.',ecohero:'',poster:'Share it, post it. Let’s spread the word!'};
-var PM=['Tap a card to learn a tip.','Drag each item to the right bin. You can try again if you miss.','These numbers show why small acts add up.','Tick at least one pledge to earn your badge.','Well done! Come and see me in the next section.'];
+var PM=['Tap a card to learn a tip.','Drag each item to the right bin. You can try again if you miss.','These numbers show why small acts add up.','Tick at least one pledge to earn your badge.'];
 function say(m,keep){if(!m)return;G.last=m;G.txt.textContent=m;G.bub.classList.remove('hide');clearTimeout(G.t);if(!keep)G.t=setTimeout(function(){G.bub.classList.add('hide')},7000)}
 G.btn.onclick=function(){if(G.bub.classList.contains('hide'))say(G.last||MSG.home);else G.bub.classList.add('hide')};
 var SEC=['home','video','podcast','play','ecohero','poster'],curS='';
